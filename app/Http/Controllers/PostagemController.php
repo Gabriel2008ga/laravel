@@ -10,7 +10,6 @@ class PostagemController extends Controller
 {
     public function index()
     {
-        // Carrega as postagens trazendo os dados do usuário conectado
         $postagens = Postagem::with('user')->latest()->get();
 
         return view('postagens.index', compact('postagens'));
@@ -23,21 +22,26 @@ class PostagemController extends Controller
 
     public function store(Request $request)
     {
-        // Alterado para 'required': bloqueia o envio no servidor se não houver imagem
         $request->validate([
             'titulo' => 'required',
             'comentario' => 'required',
-            'imagem' => 'required|image' 
+            'imagens' => 'required|array|min:1|max:10',
+            'imagens.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:2048'
         ]);
 
-        // Como a validação garante que o arquivo existe, salvamos direto
-        $imagem = $request->file('imagem')->store('postagens', 'public');
+        $imagensSalvas = [];
 
-        // Salva a postagem atrelando ao ID do usuário autenticado no login
+        if ($request->hasFile('imagens')) {
+            foreach ($request->file('imagens') as $imagem) {
+                $path = $imagem->store('postagens', 'public');
+                $imagensSalvas[] = $path;
+            }
+        }
+
         Postagem::create([
             'titulo' => $request->titulo,
             'comentario' => $request->comentario,
-            'imagem' => $imagem,
+            'imagem' => json_encode($imagensSalvas),
             'user_id' => Auth::id()
         ]);
 
@@ -56,10 +60,22 @@ class PostagemController extends Controller
 
     public function update(Request $request, Postagem $postagem)
     {
+        $request->validate([
+            'titulo' => 'required',
+            'comentario' => 'required',
+            'imagens' => 'nullable|array|max:10',
+            'imagens.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:2048'
+        ]);
+
         $imagem = $postagem->imagem;
 
-        if ($request->hasFile('imagem')) {
-            $imagem = $request->file('imagem')->store('postagens', 'public');
+        if ($request->hasFile('imagens')) {
+            $imagensSalvas = [];
+            foreach ($request->file('imagens') as $file) {
+                $path = $file->store('postagens', 'public');
+                $imagensSalvas[] = $path;
+            }
+            $imagem = json_encode($imagensSalvas);
         }
 
         $postagem->update([
