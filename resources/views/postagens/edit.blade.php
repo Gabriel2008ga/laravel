@@ -53,8 +53,8 @@
             @endif
 
             <br>
-            <label for="input-imagem">Substituir por novas fotos (deixe em branco para manter as atuais):</label><br>
-            <input type="file" name="imagens[]" id="input-imagem" multiple accept="image/*"><br>
+            <label for="input-imagem">Selecione novas fotos (obrigatório):</label><br>
+            <input type="file" name="imagens[]" id="input-imagem" multiple accept="image/*" required><br>
             
             <span id="erro-limite" hidden>Você só pode selecionar no máximo 10 imagens!</span>
 

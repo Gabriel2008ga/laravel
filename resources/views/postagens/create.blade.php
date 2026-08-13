@@ -29,7 +29,7 @@
 
         <label for="input-imagem">Imagens (máximo 10)</label><br>
         <input type="file" name="imagens[]" id="input-imagem" multiple accept="image/*" required><br>
-        
+                
         <span id="erro-limite" hidden>Você só pode selecionar no máximo 10 imagens!</span>
 
         <div id="container-preview"></div><br>

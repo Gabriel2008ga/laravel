@@ -67,6 +67,33 @@ class PostagemController extends Controller
             'imagens.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:2048'
         ]);
 
+     
+
+    public function update(Request $request, Postagem $postagem)
+    {
+        // Agora os 3 campos também são obrigatórios na edição
+        $request->validate([
+            'titulo' => 'required',
+            'comentario' => 'required',
+            'imagens' => 'required|array|min:1|max:10',
+            'imagens.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:2048'
+        ]);
+
+        $imagensSalvas = [];
+        foreach ($request->file('imagens') as $file) {
+            $path = $file->store('postagens', 'public');
+            $imagensSalvas[] = $path;
+        }
+
+        $postagem->update([
+            'titulo' => $request->titulo,
+            'comentario' => $request->comentario,
+            'imagem' => json_encode($imagensSalvas)
+        ]);
+
+        return redirect()->route('postagens.index');
+    }
+
         $imagem = $postagem->imagem;
 
         if ($request->hasFile('imagens')) {
