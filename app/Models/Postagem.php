@@ -11,6 +11,7 @@ class Postagem extends Model
 
     protected $fillable = [
         'titulo',
+        'categoria',
         'comentario',
         'imagem',
         'user_id'
