@@ -12,7 +12,7 @@ class AlunoController extends Controller
         $query = Aluno::query();
 
         // Filtro de busca por nome ou e-mail
-        if ($request->has('busca') && $request->busca != '') {
+        if ($request->filled('busca')) {
             $busca = $request->busca;
             $query->where(function($q) use ($busca) {
                 $q->where('nome', 'like', "%{$busca}%")
@@ -20,17 +20,18 @@ class AlunoController extends Controller
             });
         }
 
-        // Retorna a lista paginada mantendo a busca na URL
+        // Retorna a lista paginada mantendo os parâmetros na URL
         $alunos = $query->latest()->paginate(10)->appends($request->all());
 
-        return view('alunos.index', compact('alunos'));
+        // Aponta para a view na pasta 'professor'
+        return view('professor.professor', compact('alunos'));
     }
 
     public function store(Request $request)
     {
         $request->validate([
             'nome' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
+            'email' => 'required|email|max:255|unique:alunos,email',
             'nivel_acesso' => 'required|in:Clubista,Monitor',
         ]);
 
@@ -40,14 +41,14 @@ class AlunoController extends Controller
             'nivel_acesso' => $request->nivel_acesso,
         ]);
 
-        return redirect()->route('alunos.index')->with('sucesso', 'Aluno cadastrado com sucesso!');
+        return redirect()->route('professor.index')->with('sucesso', 'Aluno cadastrado com sucesso!');
     }
 
     public function update(Request $request, Aluno $aluno)
     {
         $request->validate([
             'nome' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
+            'email' => 'required|email|max:255|unique:alunos,email,' . $aluno->id,
             'nivel_acesso' => 'required|in:Clubista,Monitor',
         ]);
 
@@ -57,13 +58,13 @@ class AlunoController extends Controller
             'nivel_acesso' => $request->nivel_acesso,
         ]);
 
-        return redirect()->route('alunos.index')->with('sucesso', 'Aluno atualizado com sucesso!');
+        return redirect()->route('professor.index')->with('sucesso', 'Aluno atualizado com sucesso!');
     }
 
     public function destroy(Aluno $aluno)
     {
         $aluno->delete();
 
-        return redirect()->route('alunos.index')->with('sucesso', 'Aluno removido com sucesso!');
+        return redirect()->route('professor.index')->with('sucesso', 'Aluno removido com sucesso!');
     }
 }
