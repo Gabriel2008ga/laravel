@@ -1,11 +1,3 @@
-@if(session('sucesso'))
-    <div style="background-color: #d1fae5; color: #065f46; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-weight: bold;">
-        {{ session('sucesso') }}
-    </div>
-@endif
-<div style="margin-top: 15px;">
-    {{ $alunos->links() }}
-</div>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
