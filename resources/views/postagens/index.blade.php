@@ -224,6 +224,24 @@
 
 <h1>Postagens</h1>
 
+<!-- EXIBE MENSAGEM DE ERRO CASO O LIMITE SEJA ULTRAPASSADO -->
+@if(session('erro'))
+    <div style="background-color: #fee2e2; color: #991b1b; padding: 12px; border-radius: 8px; margin-bottom: 16px; border: 1px solid #fecaca;">
+        {{ session('erro') }}
+    </div>
+@endif
+
+<!-- EXIBE ERROS DE VALIDAÇÃO DO LARAVEL -->
+@if($errors->any())
+    <div style="background-color: #fee2e2; color: #991b1b; padding: 12px; border-radius: 8px; margin-bottom: 16px; border: 1px solid #fecaca;">
+        <ul style="margin: 0; padding-left: 20px;">
+            @foreach($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
 <button type="button" onclick="abrirModalCriar()" class="btn-salvar">+ Criar Nova Publicação</button>
 
 <hr>
@@ -312,8 +330,8 @@
             </div>
 
             <div class="form-group">
-                <label for="input-imagem">Imagens (máximo 10)</label>
-                <input type="file" name="imagens[]" id="input-imagem" multiple accept="image/*" class="form-control" required>
+                <label for="input-imagem">Imagens (máximo 10) em jpg</label>
+                <input type="file" name="imagens[]" id="input-imagem" multiple accept="image/*" class="form-control" required onchange="validarInputCriar(this)">
             </div>
 
             <div class="modal-footer">
@@ -385,6 +403,14 @@
 
     function fecharModalCriar() {
         document.getElementById('modalCriar').style.display = 'none';
+    }
+
+    // Trava instantânea no input de criação para não passar de 10
+    function validarInputCriar(input) {
+        if (input.files.length > 10) {
+            alert("Você só pode selecionar no máximo 10 imagens por postagem!");
+            input.value = ""; // Limpa a seleção
+        }
     }
 
     let dtEdit = new DataTransfer();

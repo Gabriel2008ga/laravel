@@ -18,13 +18,21 @@ class PostagemController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        // Define mensagens customizadas para o limite de imagens
+        $rules = [
             'titulo' => 'required',
             'categoria' => 'required|in:Beth Indica,Beth nas Estrelas,Beth Anatomy',
             'comentario' => 'required',
             'imagens' => 'required|array|min:1|max:10',
             'imagens.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:2048'
-        ]);
+        ];
+
+        $messages = [
+            'imagens.max' => 'Você só pode enviar no máximo 10 imagens por postagem.',
+            'imagens.min' => 'Selecione pelo menos 1 imagem.',
+        ];
+
+        $request->validate($rules, $messages);
 
         $imagensSalvas = [];
 
@@ -43,7 +51,7 @@ class PostagemController extends Controller
             'user_id' => Auth::id()
         ]);
 
-        return redirect()->route('postagens.index');
+        return redirect()->route('postagens.index')->with('sucesso', 'Postagem criada com sucesso!');
     }
 
     public function show(Postagem $postagem)
@@ -60,15 +68,17 @@ class PostagemController extends Controller
             'imagens' => 'nullable|array|max:10',
             'imagens.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:2048',
             'remover_imagens' => 'nullable|array'
+        ], [
+            'imagens.max' => 'Você só pode enviar no máximo 10 imagens novas.'
         ]);
 
-        // Carrega as fotos salvas
+        // 1. Obtém a lista atual de fotos da postagem
         $fotosAtuais = json_decode($postagem->imagem, true) ?? [];
         if (!is_array($fotosAtuais)) {
             $fotosAtuais = $postagem->imagem ? [$postagem->imagem] : [];
         }
 
-        // Apaga do storage as imagens selecionadas no checkbox
+        // 2. Apaga fotos marcadas para remoção
         if ($request->has('remover_imagens')) {
             $fotosParaRemover = $request->input('remover_imagens');
 
@@ -83,7 +93,17 @@ class PostagemController extends Controller
             }));
         }
 
-        // Salva novas imagens enviadas
+        // 3. Valida se a soma (existentes + novas) ultrapassa o limite de 10
+        $novasImagens = $request->file('imagens') ? count($request->file('imagens')) : 0;
+        $totalFinal = count($fotosAtuais) + $novasImagens;
+
+        if ($totalFinal > 10) {
+            return redirect()->back()
+                ->withInput()
+                ->with('erro', 'Limite excedido! A postagem pode ter no máximo 10 imagens no total (Você já possui ' . count($fotosAtuais) . ' e tentou adicionar ' . $novasImagens . ').');
+        }
+
+        // 4. Salva as novas imagens
         if ($request->hasFile('imagens')) {
             foreach ($request->file('imagens') as $file) {
                 $path = $file->store('postagens', 'public');
@@ -98,7 +118,7 @@ class PostagemController extends Controller
             'imagem' => json_encode($fotosAtuais)
         ]);
 
-        return redirect()->route('postagens.index');
+        return redirect()->route('postagens.index')->with('sucesso', 'Postagem atualizada com sucesso!');
     }
 
     public function destroy(Postagem $postagem)
@@ -114,6 +134,6 @@ class PostagemController extends Controller
 
         $postagem->delete();
 
-        return redirect()->route('postagens.index');
+        return redirect()->route('postagens.index')->with('sucesso', 'Postagem removida!');
     }
 }
