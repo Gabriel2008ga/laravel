@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\LogAcessoMiddleware;
 use App\Http\Controllers\PostagemController;
 use App\Http\Controllers\LoginController;
-
+use App\Http\Controllers\PublicacaoController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -16,6 +16,21 @@ use App\Http\Controllers\LoginController;
 |
 */
 
+Route::get('/postagens/{postagem}', [PostagemController::class, 'show'])->name('postagens.show');
+/* ========================================================
+   ROTAS DE PUBLICAÇÕES / NOTÍCIAS
+   ======================================================== */
+// Tela pública de lista das publicações (Aluno / Visitante)
+Route::get('/publicacoes', [PublicacaoController::class, 'index'])->name('publicacoes.index');
+
+// Tela exclusiva para ver os detalhes completos de uma publicação específica ("Ler mais")
+Route::get('/publicacao/{id}', [PublicacaoController::class, 'show'])->name('publicacoes.show');
+
+// Tela do professor para gerenciar/cadastrar publicações
+Route::get('/professor/publicacoes', [PublicacaoController::class, 'professorIndex'])->name('professor.publicacoes.index');
+
+// Rota de salvamento do formulário enviando fotos
+Route::post('/publicacao', [PublicacaoController::class, 'store'])->name('publicacoes.store');
 // Rotas de Login e Logout (Acessíveis para todos)
 Route::get('/login', [LoginController::class, 'showForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->name('login.post');
