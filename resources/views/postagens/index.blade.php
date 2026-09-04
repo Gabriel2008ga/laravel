@@ -486,7 +486,7 @@
             </div>
 
             <div class="form-group">
-                <label for="input-imagem">Imagens (máximo 10)</label>
+                <label for="input-imagem">Imagens (máximo 10 em JPG)</label>
                 <input type="file" name="imagens[]" id="input-imagem" multiple accept="image/*" class="form-control" required onchange="validarInputCriar(this)">
             </div>
 

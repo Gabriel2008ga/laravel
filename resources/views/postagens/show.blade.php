@@ -79,6 +79,9 @@
             color: #1a1a1a;
             margin-bottom: 12px;
             line-height: 1.3;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            word-break: break-all;
         }
 
         .artigo-meta {
@@ -157,12 +160,15 @@
             font-weight: 600;
         }
 
-        /* Conteúdo do Texto */
+        /* Conteúdo do Texto (Com quebras de linha e texto ajustados) */
         .artigo-conteudo {
             font-size: 17px;
             line-height: 1.8;
             color: #333;
             white-space: pre-line;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            word-break: break-all;
         }
     </style>
 </head>
