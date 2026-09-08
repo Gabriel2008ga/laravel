@@ -68,9 +68,6 @@ header {
     font-size: 13px;
 }
 
-/* =========================
-   MENU
-========================= */
 nav {
     display: flex;
     gap: 10px;
@@ -112,7 +109,7 @@ main {
 ========================= */
 .titulo {
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 60px;
 }
 
 .titulo h1 {
@@ -123,158 +120,6 @@ main {
 .titulo p {
     margin-top: 10px;
     font-size: 20px;
-}
-
-/* =========================
-   BOTÃO ADICIONAR
-========================= */
-.area-adicionar {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 35px;
-}
-
-.btn-adicionar {
-    border: none;
-    background: #ff7700;
-    color: white;
-    padding: 15px 28px;
-    border-radius: 30px;
-    font-size: 17px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, .20);
-    transition: .3s;
-}
-
-.btn-adicionar:hover {
-    background: #ff9500;
-    transform: translateY(-3px);
-}
-
-/* =========================
-   FORMULÁRIO
-========================= */
-.formulario-container {
-    display: none;
-    max-width: 750px;
-    margin: 0 auto 45px;
-    background: white;
-    color: #222;
-    padding: 35px;
-    border-radius: 25px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, .25);
-}
-
-.formulario-container.aberto {
-    display: block;
-    animation: aparecer .4s ease;
-}
-
-@keyframes aparecer {
-    from {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.formulario-container h2 {
-    color: #7b1fa2;
-    margin-bottom: 25px;
-    text-align: center;
-}
-
-.campo {
-    margin-bottom: 18px;
-}
-
-.campo label {
-    display: block;
-    font-weight: 700;
-    color: #333;
-    margin-bottom: 7px;
-}
-
-.campo input,
-.campo textarea,
-.campo select {
-    width: 100%;
-    padding: 13px 15px;
-    border: 2px solid #e3e3e3;
-    border-radius: 12px;
-    font-size: 15px;
-    outline: none;
-    transition: .3s;
-}
-
-.campo textarea {
-    min-height: 120px;
-    resize: vertical;
-}
-
-.campo input:focus,
-.campo textarea:focus,
-.campo select:focus {
-    border-color: #ff7700;
-    box-shadow: 0 0 0 3px rgba(255, 119, 0, .12);
-}
-
-/* =========================
-   BOTÕES FORMULÁRIO
-========================= */
-.botoes-formulario {
-    display: flex;
-    gap: 15px;
-    margin-top: 25px;
-}
-
-.btn-salvar,
-.btn-cancelar {
-    flex: 1;
-    border: none;
-    padding: 14px;
-    border-radius: 30px;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.btn-salvar {
-    background: #ff7700;
-    color: white;
-}
-
-.btn-salvar:hover {
-    background: #ff9500;
-    transform: translateY(-2px);
-}
-
-.btn-cancelar {
-    background: #ececec;
-    color: #555;
-}
-
-.btn-cancelar:hover {
-    background: #ddd;
-}
-
-/* =========================
-   MENSAGEM
-========================= */
-.mensagem-sucesso {
-    background: #d9f8df;
-    color: #24733a;
-    border: 1px solid #8bd39b;
-    padding: 14px;
-    border-radius: 12px;
-    text-align: center;
-    font-weight: 600;
-    margin-bottom: 20px;
 }
 
 /* =========================
@@ -293,6 +138,9 @@ main {
     padding: 25px;
     box-shadow: 0 12px 25px rgba(0, 0, 0, .25);
     transition: .35s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .card:hover {
@@ -331,6 +179,7 @@ main {
     font-size: 25px;
     margin-bottom: 12px;
     line-height: 34px;
+    word-break: break-all;
 }
 
 .card h4 {
@@ -341,6 +190,26 @@ main {
 .card p {
     color: #555;
     line-height: 28px;
+    white-space: pre-line;
+    word-break: break-all;
+    margin-bottom: 15px;
+}
+
+.btn-ler-mais {
+    display: inline-block;
+    align-self: flex-start;
+    background: #ff7700;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.btn-ler-mais:hover {
+    background: #ff9500;
 }
 
 /* =========================
@@ -397,7 +266,7 @@ footer {
 }
 
 /* =========================
-   BOLINHAS
+   EFEITO NAS BOLINHAS
 ========================= */
 body::before {
     content: "";
@@ -453,20 +322,6 @@ body::before {
         font-size: 22px;
     }
 }
-
-@media(max-width:600px) {
-    .formulario-container {
-        padding: 25px 20px;
-    }
-
-    .botoes-formulario {
-        flex-direction: column;
-    }
-
-    .titulo h1 {
-        font-size: 34px;
-    }
-}
 </style>
 
 <body>
@@ -481,135 +336,69 @@ body::before {
     </div>
 
     <nav>
-        <a href="#">Início</a>
-        <a href="#">Sobre Nós</a>
-        <a href="#">Galeria</a>
-        <a href="#">Biblioteca</a>
-        <a class="active" href="#">Menções honrosas</a>
-        <a href="#">Minha Area</a>
-        <a href="#">Sair</a>
+        <a href="{{ route('inicio') }}">Início</a>
+        <a href="{{ route('sobre') }}">Sobre Nós</a>
+        <a href="{{ route('galeria') }}">Galeria</a>
+        <a href="{{ route('biblioteca') }}">Biblioteca</a>
+        <a class="active" href="{{ route('publico.mencao') }}">Menções honrosas</a>
+        <a href="{{ route('escolha') }}">Faça Parte</a>
+        <a href="{{ route('entrar') }}">Entrar</a>
     </nav>
 </header>
 
 <main>
 
-<section class="titulo">
-    <h1>MENÇÕES HONROSAS</h1>
-    <p>Celebrando as conquistas e realizações dos nossos Clubistas!</p>
-</section>
+    <section class="titulo">
+        <h1>MENÇÕES HONROSAS</h1>
+        <p>Celebrando as conquistas e realizações dos nossos Clubistas!</p>
+    </section>
 
-<!-- BOTÃO PARA PROFESSOR -->
-<section class="area-adicionar">
-    <button type="button" class="btn-adicionar" onclick="abrirFormulario()">
-        <i class="bi bi-plus-circle-fill"></i> Adicionar Nova Menção
-    </button>
-</section>
+    <!-- LISTA DE MENÇÕES DINÂMICA CREADAS PELO PROFESSOR -->
+    <section class="mencoes">
+        @forelse($postagens as $postagem)
+            <div class="card">
+                <div>
+                    <div class="topo">
+                        <i class="bi bi-trophy-fill"></i>
+                        <span>{{ $postagem->created_at ? $postagem->created_at->format('d/m/Y') : 'Data não informada' }}</span>
+                    </div>
 
-<!-- FORMULÁRIO COM ENVIO PARA O LARAVEL -->
-<section class="formulario-container {{ session('sucesso') ? 'aberto' : '' }}" id="formularioContainer">
-    <h2>Adicionar Nova Menção</h2>
+                    <h2>{{ $postagem->titulo }}</h2>
+                    <h4><i class="bi bi-tag-fill"></i> {{ $postagem->categoria }}</h4>
 
-    @if(session('sucesso'))
-        <div class="mensagem-sucesso">
-            {{ session('sucesso') }}
-        </div>
-    @endif
+                    <p>{{ Str::limit($postagem->comentario, 150, '...') }}</p>
+                </div>
 
-    <form action="{{ route('mencao.store') }}" method="POST" id="formMencao">
-        @csrf
-
-        <div class="campo">
-            <label for="tituloMencao">Título da conquista</label>
-            <input type="text" name="titulo" id="tituloMencao" placeholder="Ex: Medalha de Ouro na Olimpíada" required>
-        </div>
-
-        <div class="campo">
-            <label for="nomeAluno">Nome do Clubista</label>
-            <input type="text" name="autor" id="nomeAluno" placeholder="Digite o nome do aluno" required>
-        </div>
-
-        <div class="campo">
-            <label for="dataMencao">Data de reconhecimento</label>
-            <input type="date" name="data_reconhecimento" id="dataMencao" required>
-        </div>
-
-        <div class="campo">
-            <label for="iconeMencao">Tipo de conquista</label>
-            <select name="icone" id="iconeMencao">
-                <option value="bi-trophy-fill">Troféu</option>
-                <option value="bi-award-fill">Medalha / Prêmio</option>
-                <option value="bi-star-fill">Destaque</option>
-                <option value="bi-lightbulb-fill">Projeto Científico</option>
-                <option value="bi-person-fill-check">Reconhecimento</option>
-            </select>
-        </div>
-
-        <div class="campo">
-            <label for="descricaoMencao">Descrição</label>
-            <textarea name="descricao" id="descricaoMencao" placeholder="Descreva a conquista do Clubista..." required></textarea>
-        </div>
-
-        <div class="botoes-formulario">
-            <button type="button" class="btn-cancelar" onclick="fecharFormulario()">Cancelar</button>
-            <button type="submit" class="btn-salvar">
-                <i class="bi bi-check-circle-fill"></i> Salvar Menção
-            </button>
-        </div>
-    </form>
-</section>
-
-<!-- LISTA DE MENÇÕES BANCO DE DADOS -->
-<section class="mencoes" id="listaMencoes">
-    @forelse($mencoes as $mencao)
-        <div class="card">
-            <div class="topo">
-                <i class="bi {{ $mencao->icone ?? 'bi-trophy-fill' }}"></i>
-                <span>{{ $mencao->data_reconhecimento }}</span>
+                <a href="{{ route('mencao.show', $postagem->id) }}" class="btn-ler-mais">
+                    Ler mais <i class="bi bi-arrow-right"></i>
+                </a>
             </div>
-            <h2>{{ $mencao->titulo }}</h2>
-            <h4>{{ $mencao->autor }}</h4>
-            <p>{{ $mencao->descricao }}</p>
-        </div>
-    @empty
-        <div class="card" style="grid-column: 1 / -1; text-align: center;">
-            <h2>Nenhuma menção honrosa cadastrada ainda.</h2>
-        </div>
-    @endforelse
-</section>
+        @empty
+            <div style="grid-column: 1 / -1; text-align: center; padding: 40px; background: rgba(255,255,255,0.12); border-radius: 20px;">
+                <h3>Nenhuma menção honrosa cadastrada no momento.</h3>
+            </div>
+        @endforelse
+    </section>
 
-<section class="parabens">
-    <div class="caixa">
-        <div class="icone">
-            <i class="bi bi-trophy-fill"></i>
+    <section class="parabens">
+        <div class="caixa">
+            <div class="icone">
+                <i class="bi bi-trophy-fill"></i>
+            </div>
+            <h2>CONTINUE BRILHANDO!</h2>
+            <p>
+                Cada conquista é resultado de dedicação, curiosidade e paixão pela ciência.
+                <br><br>
+                Parabéns a todos os Clubistas!
+            </p>
         </div>
-        <h2>CONTINUE BRILHANDO!</h2>
-        <p>
-            Cada conquista é resultado de dedicação, curiosidade e paixão pela ciência.
-            <br><br>
-            Parabéns a todos os Clubistas!
-        </p>
-    </div>
-</section>
+    </section>
 
 </main>
 
 <footer>
     <p>© 2026 Beth Cientista</p>
 </footer>
-
-<script>
-function abrirFormulario() {
-    const formulario = document.getElementById("formularioContainer");
-    formulario.classList.add("aberto");
-    formulario.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function fecharFormulario() {
-    const formulario = document.getElementById("formularioContainer");
-    formulario.classList.remove("aberto");
-    document.getElementById("formMencao").reset();
-}
-</script>
 
 </body>
 </html>

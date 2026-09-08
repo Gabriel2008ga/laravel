@@ -3,16 +3,30 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MencaoController;
 
-// Rota principal
+// Rotas de gerenciamento de menção (Professor)
+Route::get('/professor/mencao/{id}/edit', [MencaoController::class, 'edit'])->name('mencao.edit');
+Route::put('/professor/mencao/{id}', [MencaoController::class, 'update'])->name('mencao.update');
+Route::delete('/professor/mencao/{id}', [MencaoController::class, 'destroy'])->name('mencao.destroy');
+
+// Rota inicial redireciona para a tela do Professor
 Route::get('/', function () {
-    return redirect()->route('mencao');
+    return redirect()->route('professor.mencao');
 });
 
-// Suas rotas do back-end
-Route::get('/mencao', [MencaoController::class, 'index'])->name('mencao');
-Route::post('/mencao', [MencaoController::class, 'store'])->name('mencao.store');
+// Área do Professor (Painel de Criação e Listagem)
+Route::get('/professor/mencao', [MencaoController::class, 'indexProfessor'])->name('professor.mencao');
+Route::post('/professor/mencao', [MencaoController::class, 'store'])->name('mencao.store');
 
-// Rotas temporárias só pro seu menu não quebrar (depois o seu amigo substitui)
+// Área do Aluno
+Route::get('/aluno/mencao', [MencaoController::class, 'indexAluno'])->name('aluno.mencao');
+
+// Área Pública (Visitantes)
+Route::get('/mencao', [MencaoController::class, 'indexPublico'])->name('publico.mencao');
+
+// Visualizar detalhes da menção
+Route::get('/mencao/{id}', [MencaoController::class, 'show'])->name('mencao.show');
+
+// Rotas auxiliares de navegação
 Route::get('/inicio', function () { return view('mencao'); })->name('inicio');
 Route::get('/sobre', function () { return view('mencao'); })->name('sobre');
 Route::get('/galeria', function () { return view('mencao'); })->name('galeria');
